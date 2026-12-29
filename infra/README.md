@@ -1,6 +1,6 @@
 # `aws-supply-chain-security` — Terraform stack
 
-Deploys the ECR repository, EventBridge → Lambda → SNS alerting chain, and IAM into the **workloads-dev** account (`422783588447`) via the mgmt OIDC trust path.
+Deploys the ECR repository, EventBridge → Lambda → SNS alerting chain, and IAM into the **workloads-dev** account via the mgmt OIDC trust path.
 
 ## Resources created
 
@@ -17,13 +17,15 @@ Deploys the ECR repository, EventBridge → Lambda → SNS alerting chain, and I
 
 ## Apply (locally, or via `apply.yml` workflow_dispatch)
 
+State is local. Apply and destroy from the same machine: `apply.yml` does not keep the state file after its run, so a later run cannot change or destroy those resources.
+
 ```bash
 terraform init
 terraform plan -out=plan.tfplan
 terraform apply plan.tfplan
 ```
 
-Identity required: ambient creds in the **mgmt account** (`569239324174`). The `aws` provider's `assume_role` block crosses into `workloads-dev`'s `OrganizationAccountAccessRole`. CI handles this via the GitHub Actions OIDC trust set up in `sre-landing-zone/infra/07-cicd/`.
+Identity required: ambient creds in the **mgmt account**. The `aws` provider's `assume_role` block crosses into `workloads-dev`'s `OrganizationAccountAccessRole`. CI handles this via the GitHub Actions OIDC trust set up in `sre-landing-zone/infra/07-cicd/`.
 
 ## Post-apply (REQUIRED)
 

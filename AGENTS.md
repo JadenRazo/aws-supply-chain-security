@@ -58,6 +58,8 @@ substitute a successful Lambda test or a historical screenshot. There is no
 committed local signature-fixture suite: report that gap and prepare isolated
 checks when changing that behavior, without dispatching a paid workflow as setup.
 Prose-only edits need claim/link review; they do not need cloud reproduction.
+The SVG files in `docs/diagrams/` are the editable source of the pictures. The PNG
+files are made from them at twice the size.
 
 Write docs and PRs around the concrete problem, resulting behavior, actual checks
 and remaining limits. Link evidence, keep one idea per paragraph and avoid broad

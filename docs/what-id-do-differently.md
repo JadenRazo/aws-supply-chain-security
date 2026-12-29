@@ -40,7 +40,7 @@ The fan-out lives at the SNS layer (multiple subscriptions) and the routing logi
 
 ## 6. Terraform state is local. It should be S3 + DynamoDB.
 
-`infra/` uses local state by default. That's fine for a single-developer project where `apply.yml` is `workflow_dispatch`-only and there's no concurrent-apply risk. In a team setting it's untenable.
+`infra/` uses local state by default. That is workable when one person applies from one machine. It does not work for `apply.yml`: the runner is deleted after each run and the state file goes with it, so a later `apply` or `destroy` run does not know what an earlier run created. In a team setting it's untenable.
 
 **Migration path**: `_backend/` directory (matches the convention from `sre-landing-zone`) with an S3 backend bucket in `mgmt`, DynamoDB lock table, KMS-encrypted state. The module's `terraform init -migrate-state` does the rest.
 
