@@ -85,8 +85,8 @@ terraform -chdir=infra validate
 
 To run the pipeline you need your own AWS accounts and sign-in roles:
 
-1. Replace the account IDs and the email address, then apply the stack as described in [infra/README.md](infra/README.md).
-2. Set the repository variables `AWS_ROLE_ARN`, `AWS_REGION` and `ECR_REPOSITORY`.
+1. Set your email address and state bucket, then apply the stack as described in [infra/README.md](infra/README.md).
+2. Set the repository variables `AWS_ROLE_ARN`, `AWS_REGION` and `ECR_REPOSITORY`, and the secret `WORKLOADS_DEV_ACCOUNT_ID`.
 3. Start `supply-chain.yml` by hand with a full commit ID of the source app.
 4. Check the result:
 
@@ -125,7 +125,7 @@ cosign tree "${ECR_URI}@${DIGEST}"
 - **Any branch of this repository can sign.** The check looks at the workflow file, not at the branch.
 - **The run that finished used demo mode.** No gate run has passed the scan yet, and refusing a wrong signature has not been recorded.
 - **The contents list is not signed** and is deleted after 30 days.
-- **Terraform state is local.** `apply.yml` does not save it, so a later run of that workflow cannot change or delete what an earlier run created.
+- **The shared Terraform state has not run against real AWS.** `apply.yml` now keeps its state in S3. That was tested with a local AWS simulator, because the accounts of this lab are deleted.
 - **Pushed images are scanned once.** Flaws found later raise no alert.
 
 [What I would do differently in production](docs/what-id-do-differently.md) explains most of these.
@@ -145,6 +145,6 @@ cosign tree "${ECR_URI}@${DIGEST}"
 | [`.github/workflows/`](.github/workflows/) | Checks for pull requests, the pipeline, and the manual Terraform run |
 | [`infra/`](infra/) | Terraform for ECR, EventBridge, Lambda and SNS, with the Lambda code and its tests |
 | [`docs/`](docs/) | Background, reviews and pictures |
-| [`screenshots/`](screenshots/) | Recorded runs and command output |
+| [`screenshots/`](screenshots/) | Recorded runs and command output. Account numbers are covered or replaced by examples |
 
 [MIT License](LICENSE)
