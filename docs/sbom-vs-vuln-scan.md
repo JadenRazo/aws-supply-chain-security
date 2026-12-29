@@ -17,7 +17,7 @@ Why an SBOM matters even when there are zero known vulns:
 
 A **differential** between an inventory and a CVE database. It says nothing about license, structure, or contents — only "this version of this package has known CVE-XXXX of severity Y, here's the upgrade path."
 
-In this project: `grype` consumes the same image (or, more efficiently, the SBOM), looks each package version up in the Anchore CVE feed, and produces a SARIF report. The pipeline is configured `severity-cutoff: high, fail-build: true` — HIGH or CRITICAL findings break the build before the image is pushed.
+In this project: `grype` reads the same local image, looks each package version up in the Anchore CVE feed, and produces a SARIF report. In the default `gate` mode the pipeline uses `severity-cutoff: high, only-fixed: true, fail-build: true`: HIGH or CRITICAL findings that already have a fix break the build before the image is pushed. In `demo` mode they are only reported.
 
 Why a vuln scan can't replace an SBOM:
 - **Point-in-time** — scan results decay. An image that scanned clean yesterday is not necessarily clean today; the CVE database changes. The SBOM doesn't.
@@ -30,7 +30,7 @@ Why a vuln scan can't replace an SBOM:
 build → SBOM (inventory) → vuln scan (differential) → push → sign
 ```
 
-The SBOM is generated first because the scan is faster and more reliable when fed an SBOM than when scanning the image cold. The scan acts as a **gate** — fail-build on HIGH+ stops the push. The SBOM is **archival** — it persists as a workflow artifact (and could be persisted as a `cosign attest` predicate, see `what-id-do-differently.md`) regardless of scan outcome, so a clean-today image stays queryable when next quarter's CVE drops.
+The SBOM is generated first so that it exists even when the scan ends the run. The scan reads the image itself; feeding it the SBOM would also work and is not done here. The scan acts as a **gate**: in `gate` mode a HIGH+ finding with a fix stops the push. The SBOM is **archival** — it persists as a workflow artifact (and could be persisted as a `cosign attest` predicate, see `what-id-do-differently.md`) regardless of scan outcome, so a clean-today image stays queryable when next quarter's CVE drops.
 
 ## Reference
 
