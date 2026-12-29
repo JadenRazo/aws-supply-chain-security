@@ -2,7 +2,7 @@
 
 A pipeline that builds a container image, lists what is inside it, scans it for known flaws, pushes it to Amazon ECR and signs it without a stored key. The signature is checked in the same run. A second scan inside AWS can send an alert.
 
-[![The pipeline in eight steps, with the checks that end a run and the two recorded runs](https://cdn.jsdelivr.net/gh/JadenRazo/aws-supply-chain-security@5f5fb4b35e0dd79ce4c74c39fbae3676adf5eeda/docs/diagrams/pipeline.png)](docs/diagrams/pipeline.svg)
+[![The pipeline in eight steps, with the checks that end a run and the two recorded runs](https://cdn.jsdelivr.net/gh/JadenRazo/aws-supply-chain-security@e227dd9433795b401ba93247fde547cb6ac1af78/docs/diagrams/pipeline.png)](docs/diagrams/pipeline.svg)
 
 ## At a glance
 
@@ -14,7 +14,7 @@ A pipeline that builds a container image, lists what is inside it, scans it for 
 
 ## Architecture
 
-[![GitHub, Sigstore and two AWS accounts, from the source commit to the alert email](https://cdn.jsdelivr.net/gh/JadenRazo/aws-supply-chain-security@5f5fb4b35e0dd79ce4c74c39fbae3676adf5eeda/docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
+[![GitHub, Sigstore and two AWS accounts, from the source commit to the alert email](https://cdn.jsdelivr.net/gh/JadenRazo/aws-supply-chain-security@e227dd9433795b401ba93247fde547cb6ac1af78/docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
 | Part | Job |
 | --- | --- |
@@ -49,7 +49,7 @@ Flaws without a fix do not end a run in either mode. The mode is written into th
 
 ## What the signature proves
 
-[![How the image is signed, the four questions a verifier asks, and what a valid signature does not say](https://cdn.jsdelivr.net/gh/JadenRazo/aws-supply-chain-security@5f5fb4b35e0dd79ce4c74c39fbae3676adf5eeda/docs/diagrams/signing.png)](docs/diagrams/signing.svg)
+[![How the image is signed, the four questions a verifier asks, and what a valid signature does not say](https://cdn.jsdelivr.net/gh/JadenRazo/aws-supply-chain-security@e227dd9433795b401ba93247fde547cb6ac1af78/docs/diagrams/signing.png)](docs/diagrams/signing.svg)
 
 A valid signature ties one exact image to one workflow in this repository. It does not say that the image is free of flaws or ready to deploy. [Read more about signing without a key](docs/cosign-keyless-signing.md).
 
