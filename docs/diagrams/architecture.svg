@@ -170,8 +170,8 @@
 </svg>
 <text x="138" y="682.5" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Entry role</text>
 <text x="138" y="703.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">trusts GitHub,</text>
-<text x="138" y="722.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">then switches</text>
-<text x="138" y="741.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">account</text>
+<text x="138" y="722.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">then is admin in the</text>
+<text x="138" y="741.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">workload account</text>
 <rect x="376" y="650" width="205" height="110" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
 </rect>
 <svg x="388" y="686" width="38" height="38" viewBox="0 0 80 80" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
@@ -253,5 +253,5 @@
 <text x="540.4" y="881" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Proof of identity</text>
 <path d="M703.5999999999999 876H749.5999999999999" stroke="#c02617" stroke-width="2.2" marker-end="url(#m-alert)">
 </path>
-<text x="761.5999999999999" y="881" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Scan alert</text>
+<text x="761.5999999999999" y="881" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Scan alert, tested only with a made-up event</text>
 </svg>
