@@ -5,6 +5,7 @@ data "aws_ssm_parameter" "account_map" {
 
 locals {
   account_map              = jsondecode(data.aws_ssm_parameter.account_map.value)
+  mgmt_account_id          = local.account_map["management"]
   workloads_dev_account_id = local.account_map["workloads_dev"]
 }
 

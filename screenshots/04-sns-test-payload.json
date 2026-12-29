@@ -3,11 +3,11 @@
   "id": "TEST-EVENT-synthetic-high-findings",
   "detail-type": "ECR Image Scan",
   "source": "aws.ecr",
-  "account": "422783588447",
+  "account": "123456789012",
   "time": "2026-05-07T17:00:00Z",
   "region": "us-west-2",
   "resources": [
-    "arn:aws:ecr:us-west-2:422783588447:repository/supply-chain-demo"
+    "arn:aws:ecr:us-west-2:123456789012:repository/supply-chain-demo"
   ],
   "detail": {
     "scan-status": "COMPLETE",
