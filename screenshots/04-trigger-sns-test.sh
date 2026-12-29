@@ -13,7 +13,7 @@
 
 set -euo pipefail
 
-WORKLOADS_DEV_ACCOUNT_ID="422783588447"
+WORKLOADS_DEV_ACCOUNT_ID="${WORKLOADS_DEV_ACCOUNT_ID:?set it to the account that holds the ECR repository}"
 REGION="us-west-2"
 LAMBDA_NAME="scan-findings-supply-chain-demo"
 SNS_TOPIC_ARN="arn:aws:sns:${REGION}:${WORKLOADS_DEV_ACCOUNT_ID}:ecr-scan-findings-supply-chain-demo"

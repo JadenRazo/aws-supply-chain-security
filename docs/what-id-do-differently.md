@@ -38,17 +38,19 @@ I went with code because the transformer's templating syntax is awkward for nest
 
 The fan-out lives at the SNS layer (multiple subscriptions) and the routing logic lives in the Lambda. The current code is structured to support this — the gate is parameterized — but only the email subscription is wired up.
 
-## 6. Terraform state is local. It should be S3 + DynamoDB.
+## 6. Terraform state was local. It is now in S3, but not tested against real AWS.
 
-`infra/` uses local state by default. That is workable when one person applies from one machine. It does not work for `apply.yml`: the runner is deleted after each run and the state file goes with it, so a later `apply` or `destroy` run does not know what an earlier run created. In a team setting it's untenable.
+The first version kept the state on the machine that ran Terraform. That did not work for `apply.yml`: the runner is deleted after each run and the state file went with it, so a later `apply` or `destroy` run did not know what an earlier run had created.
 
-**Migration path**: `_backend/` directory (matches the convention from `sre-landing-zone`) with an S3 backend bucket in `mgmt`, DynamoDB lock table, KMS-encrypted state. The module's `terraform init -migrate-state` does the rest.
+The state now lives in an S3 bucket with S3's own lock file, so no DynamoDB table is needed. `apply.yml` stops when the bucket name is missing, and `destroy` stops when the state is empty. In a local AWS simulator, a second clean checkout could destroy what the first one had created. The accounts of this lab are deleted, so nobody has run it against real AWS yet.
 
-## 7. ECR repo policy hardcodes the mgmt account ID. It should reference an SSM-driven account map.
+**Still open**: a KMS key of its own for the state, and a role that can reach only this state file.
 
-`var.mgmt_account_id` defaults to the right value but bypasses the canonical lookup at `/sre-landing-zone/account-map`. The right shape is the same as `local.workloads_dev_account_id` — read once from SSM, derive everything from the map.
+## 7. The ECR repository policy had the management account ID written in. It now reads the account map.
 
-I left the explicit variable as an escape hatch in case the SSM param is unavailable at apply time (e.g., a fresh setup before `sre-landing-zone` is deployed). Documented escape hatches should be temporary; this one should grow up.
+The first version had a variable with the account number as its default value. The policy now takes it from `/sre-landing-zone/account-map` in SSM, the same place as `local.workloads_dev_account_id`.
+
+The cost of that choice: `sre-landing-zone` must be deployed first, because the plan stops when the map does not exist.
 
 ## 8. No SLSA provenance attestation.
 
@@ -70,4 +72,4 @@ statement that ties both inputs to the built image.
 
 ---
 
-**Summary**: this v1 demonstrates the **shape** of supply-chain hardening — sign every image, gate every push, alert on regressions. Production-grade implementations of the same shape add an attestation pipeline, central registry placement, continuous re-scanning, tiered routing, durable alerting, and remote state. The interview talk is "here's the shape, here's the explicit list of things I'd grow next, and here's why each one matters." That list is more honest than pretending the v1 is production-ready.
+**Summary**: this v1 demonstrates the **shape** of supply-chain hardening — sign every image, gate every push, alert on regressions. Production-grade implementations of the same shape add an attestation pipeline, central registry placement, continuous re-scanning, tiered routing, and durable alerting. The interview talk is "here's the shape, here's the explicit list of things I'd grow next, and here's why each one matters." That list is more honest than pretending the v1 is production-ready.

@@ -52,7 +52,7 @@ resource "aws_ecr_repository_policy" "app" {
         Sid    = "AllowMgmtGitHubActionsToPushImagesAndSignatures"
         Effect = "Allow"
         Principal = {
-          AWS = "arn:aws:iam::${var.mgmt_account_id}:role/GitHubActionsTerraformRunner"
+          AWS = "arn:aws:iam::${local.mgmt_account_id}:role/GitHubActionsTerraformRunner"
         }
         Action = [
           "ecr:GetDownloadUrlForLayer",

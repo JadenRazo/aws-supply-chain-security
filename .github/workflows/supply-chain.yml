@@ -26,7 +26,7 @@ concurrency:
 
 env:
   SOURCE_REPO: JadenRazo/sre-reference-app
-  WORKLOADS_DEV_ACCOUNT_ID: '422783588447'
+  WORKLOADS_DEV_ACCOUNT_ID: ${{ secrets.WORKLOADS_DEV_ACCOUNT_ID }}
 
 jobs:
   build-sign-push:

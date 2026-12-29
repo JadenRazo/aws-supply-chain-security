@@ -13,7 +13,6 @@ variable "ecr_repository_name" {
 variable "notification_email" {
   description = "Email address that receives SNS alerts when ECR scan-on-push surfaces HIGH+ findings."
   type        = string
-  default     = "jadenscottrazo@gmail.com"
 }
 
 variable "severity_threshold" {
@@ -36,10 +35,4 @@ variable "log_retention_days" {
 variable "owner_tag" {
   type    = string
   default = "jadenrazo"
-}
-
-variable "mgmt_account_id" {
-  description = "Management account ID — source of GitHub Actions OIDC role used to push images. Read from SSM at apply time when possible; this is a fallback."
-  type        = string
-  default     = "569239324174"
 }

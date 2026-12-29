@@ -17,13 +17,20 @@ Deploys the ECR repository, EventBridge → Lambda → SNS alerting chain, and I
 
 ## Apply (locally, or via `apply.yml` workflow_dispatch)
 
-State is local. Apply and destroy from the same machine: `apply.yml` does not keep the state file after its run, so a later run cannot change or destroy those resources.
+State is kept in S3, so any later run of `apply.yml`, or another machine, can change or destroy what an earlier run created. The bucket comes from the `_backend` stack of `sre-landing-zone` and must exist first. Its name is not in this repository, because it holds an account number.
+
+For `apply.yml`, set two secrets for the `aws-workloads-dev` environment: `TF_STATE_BUCKET` and `NOTIFICATION_EMAIL`. For a local run:
 
 ```bash
-terraform init
+cp terraform.tfvars.example terraform.tfvars   # set notification_email
+terraform init -backend-config="bucket=<state bucket>"
 terraform plan -out=plan.tfplan
 terraform apply plan.tfplan
 ```
+
+If you still have a local `terraform.tfstate` from an earlier version, add `-migrate-state` to `init` and check that the next plan shows no changes.
+
+The S3 state was tested against a local AWS simulator in December 2026, not against a real account: the accounts this lab used are deleted.
 
 Identity required: ambient creds in the **mgmt account**. The `aws` provider's `assume_role` block crosses into `workloads-dev`'s `OrganizationAccountAccessRole`. CI handles this via the GitHub Actions OIDC trust set up in `sre-landing-zone/infra/07-cicd/`.
 

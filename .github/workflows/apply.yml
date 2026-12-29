@@ -20,6 +20,11 @@ permissions:
   id-token: write
   contents: read
 
+# Two runs must never change the same state at the same time.
+concurrency:
+  group: terraform-apply
+  cancel-in-progress: false
+
 jobs:
   apply:
     if: inputs.confirmation == 'workloads-dev'
@@ -28,8 +33,21 @@ jobs:
       run:
         working-directory: infra
     environment: aws-workloads-dev
+    env:
+      TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+      TF_VAR_notification_email: ${{ secrets.NOTIFICATION_EMAIL }}
 
     steps:
+      - name: Check required settings
+        working-directory: .
+        run: |
+          for name in TF_STATE_BUCKET TF_VAR_notification_email; do
+            if [ -z "${!name}" ]; then
+              echo "::error::${name} is empty. Set the secrets TF_STATE_BUCKET and NOTIFICATION_EMAIL first."
+              exit 1
+            fi
+          done
+
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
@@ -50,11 +68,16 @@ jobs:
         run: aws sts get-caller-identity
 
       - name: Terraform init
-        run: terraform init -input=false
+        run: terraform init -input=false -backend-config="bucket=${TF_STATE_BUCKET}"
 
       - name: Terraform ${{ inputs.action }}
         run: |
           if [ "${{ inputs.action }}" = "destroy" ]; then
+            # An empty state would make destroy succeed without removing anything.
+            if [ -z "$(terraform state list)" ]; then
+              echo "::error::The state holds no resources, so destroy would remove nothing. Check TF_STATE_BUCKET."
+              exit 1
+            fi
             terraform destroy -input=false -auto-approve -no-color
           else
             terraform apply -input=false -auto-approve -no-color
